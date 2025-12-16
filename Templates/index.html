@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Cafe List{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-4 fw-bold">Laptop-Friendly Cafes</h1>
+
+<div class="row g-4">
+    {% for cafe in cafes %}
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <img src="{{ cafe.img_url }}" class="card-img-top" alt="Cafe Image">
+            <div class="card-body">
+                <h5 class="card-title fw-semibold">{{ cafe.name }}</h5>
+                <p class="text-muted">{{ cafe.location }}</p>
+
+                <ul class="list-unstyled">
+                    <li>☕ Coffee: {{ cafe.coffee_price }}</li>
+                    <li>📶 WiFi: {{ cafe.has_wifi }}</li>
+                    <li>🔌 Power: {{ cafe.has_sockets }}</li>
+                </ul>
+            </div>
+
+            <div class="card-footer bg-white border-0 d-flex justify-content-between">
+                <a href="{{ cafe.map_url }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                    Map
+                </a>
+
+                <form action="/delete/{{ cafe.id }}" method="POST">
+                    <button class="btn btn-sm btn-outline-danger">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

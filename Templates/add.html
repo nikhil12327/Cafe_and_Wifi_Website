@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Add Cafe{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3 class="fw-bold mb-4">Add New Cafe</h3>
+
+                <form method="POST">
+                    <!-- Cafe Name -->
+                    <div class="mb-3">
+                        <label class="form-label">Cafe Name</label>
+                        <input class="form-control" name="name" required>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="mb-3">
+                        <label class="form-label">Location</label>
+                        <input class="form-control" name="location" required>
+                    </div>
+
+                    <!-- Image URL -->
+                    <div class="mb-3">
+                        <label class="form-label">Image URL</label>
+                        <input class="form-control" name="img_url">
+                    </div>
+
+                    <!-- Google Maps URL -->
+                    <div class="mb-3">
+                        <label class="form-label">Map URL</label>
+                        <input class="form-control" name="map_url">
+                    </div>
+
+                    <!-- Coffee Price -->
+                    <div class="mb-3">
+                        <label class="form-label">Coffee Price</label>
+                        <input class="form-control" name="coffee_price">
+                    </div>
+
+                    <!-- Seats -->
+                    <div class="mb-3">
+                        <label class="form-label">Number of Seats</label>
+                        <input class="form-control" name="seats">
+                    </div>
+
+                    <!-- WiFi -->
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" name="has_wifi">
+                        <label class="form-check-label">WiFi Available</label>
+                    </div>
+
+                    <!-- Power Sockets -->
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" name="has_sockets">
+                        <label class="form-check-label">Power Sockets</label>
+                    </div>
+
+                    <button class="btn btn-dark w-100">Add Cafe</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
